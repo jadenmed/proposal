@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Redesign Proposal — Medical Waste Management × Ocean Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0e;
+    --black-2: #0e1117;
+    --black-3: #13181f;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --teal: #38bdf8;
+    --teal-dim: rgba(56,189,248,0.12);
+    --teal-border: rgba(56,189,248,0.25);
+    --white: #f8fafc;
+    --white-60: rgba(248,250,252,0.6);
+    --white-30: rgba(248,250,252,0.3);
+    --white-10: rgba(248,250,252,0.1);
+    --red: #f87171;
+    --red-dim: rgba(248,113,113,0.08);
+    --green: #34d399;
+    --green-dim: rgba(52,211,153,0.1);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    body { background: #fff; color: #111; }
+    .cover-bg, .noise { display: none; }
+    .section { page-break-inside: avoid; }
+    * { color: inherit !important; }
+    .no-print { display: none; }
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 20%, rgba(56,189,248,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(56,189,248,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .cover-inner {
+    position: relative;
+    z-index: 1;
+    padding: 80px 0 60px;
+  }
+
+  .cover-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 32px;
+  }
+
+  .cover-eyebrow::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .cover-subtitle {
+    font-size: 17px;
+    color: var(--white-60);
+    font-weight: 300;
+    margin-bottom: 64px;
+    max-width: 480px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--card-border);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 640px;
+  }
+
+  .cover-meta-item {
+    background: var(--card);
+    padding: 24px 28px;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-30);
+    margin-bottom: 6px;
+  }
+
+  .meta-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .meta-value.teal { color: var(--teal); }
+
+  /* ── SECTION HEADERS ── */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--white-60);
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  .section-body + .section-body {
+    margin-top: 16px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--teal);
+    margin: 28px 0;
+    opacity: 0.5;
+  }
+
+  /* ── AUDIT TABLE ── */
+  .audit-table {
+    margin-top: 48px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .audit-header {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .audit-header-cell {
+    padding: 16px 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-30);
+  }
+
+  .audit-header-cell:first-child {
+    border-right: 1px solid var(--card-border);
+  }
+
+  .audit-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    border-bottom: 1px solid var(--card-border);
+    transition: background 0.15s;
+  }
+
+  .audit-row:last-child { border-bottom: none; }
+
+  .audit-row:hover { background: rgba(255,255,255,0.02); }
+
+  .audit-issue {
+    padding: 18px 24px;
+    border-right: 1px solid var(--card-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .audit-x {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--red-dim);
+    border: 1px solid rgba(248,113,113,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .audit-issue-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  .audit-impact {
+    padding: 18px 24px;
+    font-size: 13.5px;
+    color: var(--white-60);
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  /* ── FIX TABLE ── */
+  .fix-table {
+    margin-top: 48px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .fix-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    border-bottom: 1px solid var(--card-border);
+    transition: background 0.15s;
+  }
+
+  .fix-row:last-child { border-bottom: none; }
+
+  .fix-row:hover { background: rgba(56,189,248,0.02); }
+
+  .fix-what {
+    padding: 18px 24px;
+    border-right: 1px solid var(--card-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .fix-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    border: 1px solid rgba(52,211,153,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .fix-what-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  .fix-how {
+    padding: 18px 24px;
+    font-size: 13.5px;
+    color: var(--white-60);
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  /* ── PAGE LIST ── */
+  .pages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .page-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .page-item:hover {
+    border-color: var(--teal-border);
+    background: var(--teal-dim);
+  }
+
+  .page-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    width: 24px;
+    flex-shrink: 0;
+  }
+
+  .page-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .page-desc {
+    font-size: 12px;
+    color: var(--white-30);
+    margin-top: 2px;
+  }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--teal-border);
+    background: linear-gradient(135deg, rgba(56,189,248,0.06) 0%, rgba(56,189,248,0.02) 100%);
+  }
+
+  .pricing-card-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .pricing-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+
+  .pricing-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .pricing-desc {
+    font-size: 13px;
+    color: var(--white-30);
+  }
+
+  .pricing-amount {
+    padding: 24px 32px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .price-dollar {
+    font-size: 18px;
+    color: var(--white-60);
+    font-weight: 300;
+  }
+
+  .price-number {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .pricing-card.featured .price-number { color: var(--teal); }
+
+  .pricing-features {
+    padding: 24px 32px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pricing-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13.5px;
+    color: var(--white-60);
+  }
+
+  .feat-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* optional addon */
+  .addon-card {
+    margin-top: 20px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .addon-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white-30);
+    border: 1px solid var(--card-border);
+    border-radius: 100px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+
+  .addon-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .addon-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .addon-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--white-60);
+  }
+
+  .addon-price-block {
+    text-align: center;
+    padding: 24px 32px;
+    background: var(--black);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    flex-shrink: 0;
+  }
+
+  .addon-price-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-30);
+    margin-bottom: 8px;
+  }
+
+  .addon-price-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* total bar */
+  .total-bar {
+    margin-top: 20px;
+    padding: 24px 32px;
+    background: linear-gradient(90deg, rgba(56,189,248,0.1) 0%, rgba(56,189,248,0.04) 100%);
+    border: 1px solid var(--teal-border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .total-label {
+    font-size: 15px;
+    color: var(--white-60);
+  }
+
+  .total-label strong {
+    color: var(--white);
+    font-weight: 600;
+    display: block;
+    font-size: 17px;
+  }
+
+  .total-amount {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--card-border);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--black-3);
+    border: 1px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .timeline-content {
+    padding-top: 8px;
+  }
+
+  .timeline-phase {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .timeline-detail {
+    font-size: 13.5px;
+    color: var(--white-30);
+  }
+
+  /* ── PROCESS ── */
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .process-card {
+    padding: 28px 28px 24px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .process-card:hover { border-color: var(--teal-border); }
+
+  .process-step-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .process-step-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .process-step-body {
+    font-size: 13.5px;
+    color: var(--white-60);
+    line-height: 1.7;
+  }
+
+  /* ── NEXT STEPS ── */
+  .next-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  .step-item {
+    padding: 24px 20px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .step-number {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--teal);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .step-text {
+    font-size: 13px;
+    color: var(--white-60);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  .proposal-footer {
+    padding: 60px 0 80px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .footer-sub {
+    font-size: 14px;
+    color: var(--white-30);
+    margin-bottom: 24px;
+  }
+
+  .footer-validity {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--white-30);
+  }
+
+  .footer-line {
+    width: 1px;
+    height: 48px;
+    background: var(--card-border);
+    margin: 0 auto 24px;
+  }
+
+  /* ── TABLE HEADERS ── */
+  .table-col-headers {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    padding: 0 0 12px;
+    margin-bottom: 0;
+  }
+
+  .col-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-30);
+    padding: 0 24px;
+  }
+
+  /* ── UTILITY ── */
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mt-40 { margin-top: 40px; }
+  .mt-48 { margin-top: 48px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ COVER ═════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="noise"></div>
+  <div class="page">
+    <div class="cover-inner">
+
+      <div class="cover-eyebrow">Website Redesign Proposal · Confidential</div>
+
+      <h1 class="cover-title">
+        A New Digital Presence<br>for <em>Medical Waste</em><br>Management
+      </h1>
+
+      <p class="cover-subtitle">
+        Prepared by Ocean Development — Miami, FL<br>
+        For medicalwastefl.com · March 2026
+      </p>
+
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <div class="meta-label">Prepared for</div>
+          <div class="meta-value">MWM Florida</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="meta-label">Investment</div>
+          <div class="meta-value teal">$1,330 — $1,630</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="meta-label">Timeline</div>
+          <div class="meta-value">1 – 3 Weeks</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ EXECUTIVE SUMMARY ═════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">Overview</div>
+    <h2 class="section-title">You Have the Reputation.<br>Your Website <em>Doesn't Show It.</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Medical Waste Management has served South Florida since 2014 — 5-star reviews, long-term clients, and a pricing advantage over the competition. But your current website looks like it was built and forgotten.
+    </p>
+    <p class="section-body mt-16">
+      Prospects searching for medical waste disposal in Miami-Dade, Broward, or Palm Beach are landing on a site that doesn't reflect the company behind it. That first impression is costing you contracts before you ever get a call.
+    </p>
+    <p class="section-body mt-16">
+      We already sat down and aligned on scope. This document is your reference for exactly what gets built, what it costs, and what you can expect — before we close and get to work.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ AUDIT ════════════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">Site Audit — medicalwastefl.com</div>
+    <h2 class="section-title">12 Things Wrong.<br><em>We Fix Every One.</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      We reviewed your live site in detail. Here is every issue we found and the real-world cost to your business.
+    </p>
+
+    <div class="audit-table">
+      <div class="audit-header">
+        <div class="audit-header-cell">Issue Identified</div>
+        <div class="audit-header-cell">Business Impact</div>
+      </div>
+
+      <!-- rows -->
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">Design built ~2013, never updated</div>
+        </div>
+        <div class="audit-impact">Signals to prospects the company may be inactive. High bounce rate before anyone reads a word.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">No mobile-responsive layout</div>
+        </div>
+        <div class="audit-impact">60%+ of B2B searches happen on mobile. A broken mobile layout means direct lost leads.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">All service cards use the same stock photo</div>
+        </div>
+        <div class="audit-impact">Every card shows the same image (bio.jpg). Appears as a visual glitch — immediately undermines trust.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">No clear call-to-action above the fold</div>
+        </div>
+        <div class="audit-impact">Visitors have no obvious next step. No "Get a Quote" button where it matters. Most leave.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">Contact form buried at the bottom</div>
+        </div>
+        <div class="audit-impact">Prospects have to scroll past low-value content to find where to reach you. Most won't bother.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">Internal compliance login in main nav</div>
+        </div>
+        <div class="audit-impact">Confuses and distracts new visitors. Internal tools belong behind the scenes, not in the menu.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">Footer copyright reads "2014"</div>
+        </div>
+        <div class="audit-impact">A 12-year-old copyright date signals an abandoned site to both visitors and Google's crawlers.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">Blog exists but has been inactive</div>
+        </div>
+        <div class="audit-impact">A dormant blog sends a negative signal to Google. A massive missed opportunity for local SEO ranking.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">No service detail pages</div>
+        </div>
+        <div class="audit-impact">Services are listed without explanation, benefits, or trust signals. Nothing to convert a skeptical prospect.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">Google+ social link in the footer</div>
+        </div>
+        <div class="audit-impact">Google+ shut down in 2019. A dead link in your footer damages professionalism and your SEO score.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">External portal links feel broken</div>
+        </div>
+        <div class="audit-impact">"Contact Us" nav and "Customer Portal" open third-party URLs with no warning. Jarring, trust-breaking UX.</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-issue">
+          <div class="audit-x">✕</div>
+          <div class="audit-issue-text">No local SEO structure</div>
+        </div>
+        <div class="audit-impact">No schema markup, no geo-targeted meta tags, no city pages. Effectively invisible to Google Maps searches.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ WHAT WE BUILD ════════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">Scope of Work</div>
+    <h2 class="section-title">What Ocean Development<br><em>Will Build</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      A complete 8-page website — designed in Figma, developed in Framer, mobile-first, and built to convert. Here is what we fix and how we fix it.
+    </p>
+
+    <div class="fix-table">
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Modern, credible design</div>
+        </div>
+        <div class="fix-how">Clean professional UI designed in Figma. Built for trust and conversion, not just aesthetics.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Fully mobile responsive</div>
+        </div>
+        <div class="fix-how">Every page optimized for phones, tablets, and desktops. Zero broken layouts.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Clear CTAs above the fold</div>
+        </div>
+        <div class="fix-how">"Get a Quote" and "Schedule a Pickup" placed prominently on every key page where it counts.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Proper service pages</div>
+        </div>
+        <div class="fix-how">Dedicated sections per service with benefits, coverage areas, and trust signals baked in.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Local SEO structure</div>
+        </div>
+        <div class="fix-how">Schema markup, geo-targeted meta tags, and city-specific landing pages for Miami-Dade, Broward, and Palm Beach.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Active blog framework</div>
+        </div>
+        <div class="fix-how">Blog list and detail pages with SEO-ready templates. Your team can publish content without a developer.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Compliance & regulatory page</div>
+        </div>
+        <div class="fix-how">Clean text-based compliance page with proper links to HHS, CDC, OSHA, DEP, and DOH.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Service area pages</div>
+        </div>
+        <div class="fix-how">Individual pages for each county — better local ranking for city-specific searches.</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Updated footer & socials</div>
+        </div>
+        <div class="fix-how">Current copyright year, working social links (Facebook, Twitter, LinkedIn, YouTube only).</div>
+      </div>
+      <div class="fix-row">
+        <div class="fix-what">
+          <div class="fix-check">✓</div>
+          <div class="fix-what-text">Seamless portal integration</div>
+        </div>
+        <div class="fix-how">Customer portal and external scheduling links handled cleanly without disrupting the user experience.</div>
+      </div>
+    </div>
+
+    <!-- Pages -->
+    <div class="mt-48">
+      <div class="eyebrow">8 Pages Included</div>
+    </div>
+
+    <div class="pages-grid">
+      <div class="page-item">
+        <div class="page-num">01</div>
+        <div>
+          <div class="page-name">Landing Page</div>
+          <div class="page-desc">Hero, CTAs, services overview, testimonials, form</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">02</div>
+        <div>
+          <div class="page-name">Order Supplies / Schedule Pickup</div>
+          <div class="page-desc">Request form + supply ordering flow</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">03</div>
+        <div>
+          <div class="page-name">Blog List</div>
+          <div class="page-desc">SEO-ready article index</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">04</div>
+        <div>
+          <div class="page-name">Blog Detail</div>
+          <div class="page-desc">Article template, CMS-connected</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">05</div>
+        <div>
+          <div class="page-name">Contact Us</div>
+          <div class="page-desc">Integrated in landing page + standalone</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">06</div>
+        <div>
+          <div class="page-name">About Us / Why MWM</div>
+          <div class="page-desc">Story, team, and trust signals</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">07</div>
+        <div>
+          <div class="page-name">Compliance</div>
+          <div class="page-desc">Text-only, regulatory links</div>
+        </div>
+      </div>
+      <div class="page-item">
+        <div class="page-num">08</div>
+        <div>
+          <div class="page-name">Service Areas</div>
+          <div class="page-desc">Miami-Dade, Broward, Palm Beach, Statewide</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PRICING ══════════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">Investment</div>
+    <h2 class="section-title">Simple, Transparent<br><em>Pricing</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Two core deliverables, one optional add-on. No hidden fees, no hourly billing, no surprises.
+    </p>
+
+    <div class="pricing-grid">
+
+      <!-- Design -->
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <div class="pricing-tag">Deliverable 01</div>
+          <div class="pricing-name">Website Design</div>
+          <div class="pricing-desc">Full Figma UI/UX — all 8 pages</div>
+        </div>
+        <div class="pricing-amount">
+          <span class="price-dollar">$</span>
+          <span class="price-number">630</span>
+        </div>
+        <ul class="pricing-features">
+          <li><div class="feat-dot"></div>All 8 pages, desktop + mobile</li>
+          <li><div class="feat-dot"></div>Full component design system</li>
+          <li><div class="feat-dot"></div>One stakeholder review round</li>
+          <li><div class="feat-dot"></div>Figma file delivered & yours to keep</li>
+        </ul>
+      </div>
+
+      <!-- Dev -->
+      <div class="pricing-card featured">
+        <div class="pricing-card-header">
+          <div class="pricing-tag">Deliverable 02</div>
+          <div class="pricing-name">Website Development</div>
+          <div class="pricing-desc">Built in Framer, production-ready</div>
+        </div>
+        <div class="pricing-amount">
+          <span class="price-dollar">$</span>
+          <span class="price-number">700</span>
+        </div>
+        <ul class="pricing-features">
+          <li><div class="feat-dot"></div>Pixel-perfect Framer build</li>
+          <li><div class="feat-dot"></div>CMS for blog — no dev needed to publish</li>
+          <li><div class="feat-dot"></div>Form integrations + analytics</li>
+          <li><div class="feat-dot"></div>Local SEO setup + schema markup</li>
+          <li><div class="feat-dot"></div>Domain connection + launch</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Core total -->
+    <div class="total-bar mt-8">
+      <div class="total-label">
+        <strong>Core Package Total</strong>
+        Design + Development
+      </div>
+      <div class="total-amount">$1,330</div>
+    </div>
+
+    <!-- Addon -->
+    <div class="addon-card">
+      <div>
+        <div class="addon-badge">Optional Add-On</div>
+        <div class="addon-title">Brand Revision</div>
+        <p style="font-size:13.5px; color:var(--white-60); line-height:1.7;">
+          Your current logo was designed in 2013 and doesn't scale to modern formats — retina screens, social thumbnails, mobile favicons. This package brings your visual identity up to the same standard as the new website.
+        </p>
+        <ul class="addon-list">
+          <li><div class="feat-dot"></div>New logo design (3 concepts, 2 revision rounds)</li>
+          <li><div class="feat-dot"></div>Brand color palette & typography system</li>
+          <li><div class="feat-dot"></div>Asset kit — PNG, SVG, favicon, social versions</li>
+          <li><div class="feat-dot"></div>Business card design template</li>
+        </ul>
+      </div>
+      <div class="addon-price-block">
+        <div class="addon-price-label">Add-On Price</div>
+        <div class="addon-price-num">$300</div>
+      </div>
+    </div>
+
+    <!-- Full total -->
+    <div class="total-bar" style="margin-top:12px; background: linear-gradient(90deg, rgba(56,189,248,0.06) 0%, transparent 100%);">
+      <div class="total-label">
+        <strong>Full Package (Core + Brand)</strong>
+        Everything included
+      </div>
+      <div class="total-amount">$1,630</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ TIMELINE ══════════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">Timeline</div>
+    <h2 class="section-title">Done in <em>1 – 3 Weeks</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      We move fast. From deposit to launch in three weeks or less, with a clear milestone at every phase so you always know where things stand.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">01</div>
+        <div class="timeline-content">
+          <div class="timeline-phase">Phase 1 · Days 1–2</div>
+          <div class="timeline-title">Kickoff & Content Gathering</div>
+          <div class="timeline-detail">We lock in goals, tone, and collect every piece of content — logos, service descriptions, testimonials, compliance docs — so nothing blocks design.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">02</div>
+        <div class="timeline-content">
+          <div class="timeline-phase">Phase 2 · Days 3–9</div>
+          <div class="timeline-title">Figma Design — All 8 Pages</div>
+          <div class="timeline-detail">Full desktop and mobile designs. You see exactly what the site looks like before a single line of code is written.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">03</div>
+        <div class="timeline-content">
+          <div class="timeline-phase">Phase 3 · Days 10–11</div>
+          <div class="timeline-title">Design Review & Revisions</div>
+          <div class="timeline-detail">One round of revisions included. You approve the designs before development begins — no surprises.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">04</div>
+        <div class="timeline-content">
+          <div class="timeline-phase">Phase 4 · Days 12–18</div>
+          <div class="timeline-title">Framer Development</div>
+          <div class="timeline-detail">Pixel-perfect build from the approved Figma designs. CMS configured, forms integrated, SEO set up.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">05</div>
+        <div class="timeline-content">
+          <div class="timeline-phase">Phase 5 · Days 19–20</div>
+          <div class="timeline-title">QA, Review & Launch</div>
+          <div class="timeline-detail">Full QA across browsers and devices. Domain connection. Handoff documentation so your team can manage the site going forward.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PROCESS ══════════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">How We Work</div>
+    <h2 class="section-title">Design First.<br><em>No Surprises.</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      We build in Figma before writing a line of code. You see and approve the full design before development starts — so what launches is exactly what you signed off on.
+    </p>
+
+    <div class="process-grid">
+
+      <div class="process-card">
+        <div class="process-step-num">Step 01</div>
+        <div class="process-step-title">Discovery</div>
+        <div class="process-step-body">We've already sat down together. We use that alignment to guide every design decision — no generic template thinking.</div>
+      </div>
+
+      <div class="process-card">
+        <div class="process-step-num">Step 02</div>
+        <div class="process-step-title">Figma Design</div>
+        <div class="process-step-body">Full desktop and mobile designs for all 8 pages. You see exactly what the site looks like before development begins.</div>
+      </div>
+
+      <div class="process-card">
+        <div class="process-step-num">Step 03</div>
+        <div class="process-step-title">Framer Development</div>
+        <div class="process-step-body">Pixel-perfect build from the approved designs. CMS, forms, analytics, and local SEO — all handled.</div>
+      </div>
+
+      <div class="process-card">
+        <div class="process-step-num">Step 04</div>
+        <div class="process-step-title">Launch & Handoff</div>
+        <div class="process-step-body">QA across every device and browser. Domain connection. You get documentation so your team isn't dependent on us to manage the site.</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ NEXT STEPS ════════════════════════════ -->
+<section>
+  <div class="page">
+    <div class="eyebrow">Close</div>
+    <h2 class="section-title">Ready to<br><em>Move Forward?</em></h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      We've already aligned on scope and scope in person. Here's all that's left.
+    </p>
+
+    <div class="next-steps">
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-text">Review this proposal and confirm your add-on selection</div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-text">Sign the project agreement (sent via DocuSign)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-text">Submit 50% deposit to kick off the project</div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">04</div>
+        <div class="step-text">Complete a brief onboarding form — we handle the rest</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════ -->
+<div class="proposal-footer">
+  <div class="page" style="text-align:center;">
+    <div class="footer-line"></div>
+    <div class="footer-brand">Ocean Development</div>
+    <div class="footer-sub">Miami, FL · oceandev.net · Prepared by Jaden, CEO</div>
+    <div class="footer-validity">This proposal is valid for 30 days from the date of issue · March 2026</div>
+  </div>
+</div>
+
+</body>
+</html>
